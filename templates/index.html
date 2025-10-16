@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Career Guidance - Explore Your Options{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h2>Welcome to Career Guidance</h2>
+    <p>Explore different career paths and find the perfect fit for your skills and interests</p>
+</div>
+
+<div class="categories">
+    <h3>Browse Career Categories</h3>
+    <div class="category-grid">
+        {% for category_id, category in categories.items() %}
+        <a href="{{ url_for('category', category_id=category_id) }}" class="category-card">
+            <h4>{{ category.name }}</h4>
+            <p>{{ category.careers|length }} careers</p>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="info-section">
+    <h3>Why Career Guidance Matters</h3>
+    <div class="info-grid">
+        <div class="info-card">
+            <h4>🎯 Find Your Fit</h4>
+            <p>Discover careers that match your interests and strengths</p>
+        </div>
+        <div class="info-card">
+            <h4>📚 Learn Requirements</h4>
+            <p>Understand education and skills needed for each career</p>
+        </div>
+        <div class="info-card">
+            <h4>💰 Know Your Worth</h4>
+            <p>Get salary insights to make informed decisions</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

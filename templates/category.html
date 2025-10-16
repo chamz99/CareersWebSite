@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} - Career Guidance{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Home</a> > {{ category.name }}
+</div>
+
+<div class="category-header">
+    <h2>{{ category.name }}</h2>
+    <p>Explore exciting career opportunities in this field</p>
+</div>
+
+<div class="careers-list">
+    {% for career in category.careers %}
+    <div class="career-card">
+        <h3>{{ career.title }}</h3>
+        <p class="career-description">{{ career.description }}</p>
+        <div class="career-preview">
+            <div class="preview-item">
+                <strong>Salary Range:</strong> {{ career.salary }}
+            </div>
+            <div class="preview-item">
+                <strong>Key Skills:</strong> {{ career.skills|join(', ') }}
+            </div>
+        </div>
+        <a href="{{ url_for('career_detail', category_id=category_id, career_index=loop.index0) }}" class="btn">Learn More</a>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="back-link">
+    <a href="/">← Back to Categories</a>
+</div>
+{% endblock %}
